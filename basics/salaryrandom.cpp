@@ -1,11 +1,17 @@
 ﻿#include <iostream>
 #include <string>
+#ifdef _WIN32
 #include <windows.h>
+#endif
+
 #include <random>
 
 int main() {
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
 	SetConsoleCP(65001);
+#endif
+
 	std::cout << "开始发工资了" << std::endl;
 //	bool again = true;
 //	while(again){

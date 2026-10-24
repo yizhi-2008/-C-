@@ -1,10 +1,16 @@
 ﻿#include <iostream>
 #include <string>
 #include <random>
+#ifdef _WIN32
 #include <windows.h>
+#endif
+
 
 int main(){
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
+#endif
+
 	std::random_device seed;
 	std::mt19937 shuzi(seed());
 	//std::uniform_int_distribution<int> shuziji(1,5);

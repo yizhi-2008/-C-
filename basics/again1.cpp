@@ -1,10 +1,16 @@
 ﻿#include "iostream"
-#include "windows.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 #include "string"
 using namespace std;
 
 int main(){
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
+#endif
+
 	string again = "y";
     
 	while(again =="y"||again =="Y"){//这个循环在最外面

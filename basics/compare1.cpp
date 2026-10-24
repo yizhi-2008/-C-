@@ -1,11 +1,17 @@
 #include <iostream>
 #include <random>
 #include <string>
+#ifdef _WIN32
 #include <windows.h>
+#endif
+
 
 
 int main() {
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
+#endif
+
 	int gen[10];
 	for(int i = 0; i < 10; i++) {
 //		int gen[10];

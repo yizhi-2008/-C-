@@ -1,11 +1,17 @@
 ﻿#include "iostream"
-#include "windows.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 #include "string"
 using namespace std;
 
 int main(){
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
 	SetConsoleCP(65001);
+#endif
+
 	int a;
 	string again="y";
 	while(again == "y"||again == "Y"){

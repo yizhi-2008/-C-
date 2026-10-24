@@ -1,3 +1,20 @@
+
 # 编译产物
+*.pdb
+*.ilk
+*.obj
 *.exe
-gmon.out
+*.out
+*.o
+*.gch
+a.out
+
+# Visual Studio
+.vs/
+Debug/
+Release/
+
+# basics/ 下 g++ 编译出的可执行文件（无扩展名）：只跟踪源码与配置
+/basics/*
+!/basics/*.cpp
+!/basics/.vscode/

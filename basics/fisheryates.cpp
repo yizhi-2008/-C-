@@ -1,10 +1,16 @@
 ﻿#include <iostream>
 #include <string>
+#ifdef _WIN32
 #include <windows.h>
+#endif
+
 #include <random>
 
 int main() {
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
+#endif
+
 	std::cout <<"发牌！！！" << std::endl;
 	std::random_device seed;
 	std::mt19937 shuzi(seed());

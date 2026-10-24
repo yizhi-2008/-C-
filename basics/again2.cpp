@@ -1,11 +1,17 @@
 ﻿#include "iostream"
-#include "windows.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 #include "string"
 using namespace std;
 
 int main() {
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
 	SetConsoleCP(65001);
+#endif
+
 	cout << "欢迎来到猜数字游戏！"<<endl;
 	cout << "请输入一个数字（1-100）" <<endl;
 	int a;

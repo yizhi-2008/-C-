@@ -1,9 +1,15 @@
 ﻿#include "iostream"
-#include "windows.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 using namespace std;
 
 int main(){
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
+#endif
+
 	
 	int love;
 	cout <<"请输入0和1来说明你对我的爱意"<<endl;

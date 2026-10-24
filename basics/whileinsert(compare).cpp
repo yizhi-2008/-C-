@@ -1,8 +1,14 @@
 ﻿#include "iostream"
-#include "windows.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 
 int main() {
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
+#endif
+
 	int num1 = 1;
 	while(num1 <= 5) {
 		int num2=1, num3=1;

@@ -1,10 +1,16 @@
 ﻿#include "iostream"
 #include "random"
-#include "windows.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 
 int main(){
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
 	SetConsoleCP(65001);
+#endif
+
 	std::string again = "y";
 	while(again == "y" || again == "Y"){
 	std::random_device count;

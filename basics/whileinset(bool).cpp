@@ -1,9 +1,15 @@
 ﻿#include <iostream>
+#ifdef _WIN32
 #include <windows.h>
+#endif
+
 
 int main() {
 	int num1=1;//num2=1,num3=1写在外面的时候，num2和num3就会一直是2和3，会陷入死循环，因为num2已经大于三了
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
+#endif
+
 	bool again = true;
 	while(again) {
 		int num2=1,num3=1;

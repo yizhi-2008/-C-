@@ -1,8 +1,14 @@
 ﻿#include <iostream>
 #include <string>
+#ifdef _WIN32
 #include <windows.h>
+#endif
+
 int main(){
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
+#endif
+
 	struct Student{
 		std::string name;
 		std::string site;

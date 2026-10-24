@@ -1,10 +1,16 @@
 ﻿#include "iostream"
 #include "random"
-#include "windows.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 
 
 int main() {
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
+#endif
+
 	bool again = true;
 	int count = 0;
 	while(again) {

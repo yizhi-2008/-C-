@@ -1,7 +1,13 @@
 ﻿#include "iostream"
-#include "windows.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 ConsoleOutputCP(65001);
+#ifdef _WIN32
 	SetConsoleCP(65001);
+#endif
+
 	int a;using namespace std;
 
 int main() {

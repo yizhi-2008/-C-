@@ -1,10 +1,16 @@
 ﻿#include "iostream"
-#include "windows.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 using namespace std;
 
 int main(){
+#ifdef _WIN32
 	SetConsoleOutputCP(65001);
 	SetConsoleCP(65001);
+#endif
+
 	string again="y";
 	while(again=="y" || again=="Y"){
 		cout<<"请输入一个1~100的数字"<<endl;
