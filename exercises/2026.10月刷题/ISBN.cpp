@@ -13,7 +13,7 @@ int main(){
     }
     int SUM=0;
     for(int i=0;i<9;i++){
-        SUM+=(i+1)*ch1[i];
+        SUM+=(i+1)*(ch1[i]-'0');   //字符乘法会隐式转化为ASCLL码
     }
     if(SUM%11==ch[12])cout<<"Right";
     else{
