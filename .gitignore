@@ -18,3 +18,8 @@ Release/
 /basics/*
 !/basics/*.cpp
 !/basics/.vscode/
+
+# exercises/ 下 g++ 编译出的可执行文件（无扩展名）
+/exercises/*
+!/exercises/*.cpp
+!/exercises/*/
