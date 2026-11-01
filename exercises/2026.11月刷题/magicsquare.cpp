@@ -22,21 +22,24 @@ int main(){
 }
 
 void construct(vector<vector<int>>& v,int x,int y,int n,int N){
-    if(n==N*N){return;}
+    // if(n==N*N){return;}
     if(y==0&&x!=N-1){
         v[x+1][N-1]=n;
+        if(n==N*N){return;}
         x=x+1;
         y=N-1;
         n++;
         construct(v,x,y,n,N);
     }else if(x==N-1&&y!=0){
         v[0][y-1]=n;
+        if(n==N*N){return;}
         x=0;
         y=y-1;
         n++;
         construct(v,x,y,n,N);
     }else if(y==0&&x==N-1){
         v[x][y+1]=n;
+        if(n==N*N){return;}
         x=x;
         y=y+1;
         n++;
@@ -44,12 +47,14 @@ void construct(vector<vector<int>>& v,int x,int y,int n,int N){
     }else if(x!=N-1&&y!=0){
         if(v[x+1][y-1]==0){
             v[x+1][y-1]=n;
+            if(n==N*N){return;}
             x=x+1;
             y=y-1;
             n++;
             construct(v,x,y,n,N);
         }else{
             v[x][y+1]=n;
+            if(n==N*N){return;}
             x=x;
             y=y+1;
             n++;
