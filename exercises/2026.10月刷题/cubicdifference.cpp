@@ -11,7 +11,7 @@ int main(){
     int q;
     cin>>q;
 
-    vector<vector<vector<int>>> v(w,vector<vector<int>>(x,vector<int>(h)));
+    vector<vector<vector<int>>> v(w+2,vector<vector<int>>(x+2,vector<int>(h+2)));
     int x1,y1,z1,x2,y2,z2;
     for(int i=0;i<q;i++){
         cin>>x1>>y1>>z1>>x2>>y2>>z2;
@@ -47,9 +47,10 @@ int main(){
         }
     }
     int count1=0;
-    for(auto x1:v){
-        for(auto y1:x1){
-            count1+=count(y1.begin(),y1.end(),0);
+     for (int i = 1; i <= w; ++i){
+      for (int j = 1; j <= x; ++j){
+        for (int k = 1; k <= h; ++k){
+          if (v[i][j][k] == 0) ++count1;}
         }
     }
     cout<<count1;
