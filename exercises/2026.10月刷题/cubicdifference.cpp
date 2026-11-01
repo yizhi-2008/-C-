@@ -25,23 +25,23 @@ int main(){
         v[x2+1][y2+1][z1]+=1;
         v[x2+1][y2+1][z2+1]-=1;    
     }
-    for(int i=1;i<w;i++){
-        for(int j=1;j<x;j++){
-            for(int k=1;k<h;k++){
+    for(int i=1;i<=w;i++){
+        for(int j=1;j<=x;j++){
+            for(int k=1;k<=h;k++){
                 v[i][j][k]+=v[i-1][j][k];
             }
         }
     }
-    for(int i=1;i<w;i++){
-        for(int j=1;j<x;j++){
-            for(int k=1;k<h;k++){
+    for(int i=1;i<=w;i++){
+        for(int j=1;j<=x;j++){
+            for(int k=1;k<=h;k++){
                 v[i][j][k]+=v[i][j-1][k];
             }
         }
     }
-    for(int i=1;i<w;i++){
-        for(int j=1;j<x;j++){
-            for(int k=1;k<h;k++){
+    for(int i=1;i<=w;i++){
+        for(int j=1;j<=x;j++){
+            for(int k=1;k<=h;k++){
                 v[i][j][k]+=v[i][j][k-1];
             }
         }
