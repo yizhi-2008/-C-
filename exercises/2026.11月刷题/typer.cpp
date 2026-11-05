@@ -16,8 +16,8 @@ int main(){
     unordered_set<string> st;
     int N;
     cin>>N;
-    string left="qwertasdfgzxcvb";
-    string right="yuiophjklmn";
+    string left="qwertasdfgzxcvbQWERTASDFGZXCVB";
+    string right="yuiophjklmnYUIOPHJKLMN"; 
     vector<string> ss(N);
     for(int i=0;i<N;i++){
         cin>>ss[i];
