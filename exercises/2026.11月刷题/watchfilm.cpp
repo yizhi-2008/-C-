@@ -58,20 +58,21 @@ int main(){
     sort(language.begin(),language.end());
     language.erase(unique(language.begin(),language.end()),language.end());
 
+    vector<int> language1(language.size(),0);
     auto it=[&](int x){return (int)(lower_bound(language.begin(),language.end(),x)-language.begin());};
     for(int i=0;i<n;i++){
-        language[it(scilan[i])]++;
+        language1[it(scilan[i])]++;//这里严重错误了，这里实在改语言种类了
     }
 
     pair<int,int> best={-1,-1};
     for(int i=0;i<m;i++){
-        pair<int,int> cur={language[it(audio[i])],language[it(caption[i])]};
+        pair<int,int> cur={language1[it(audio[i])],language1[it(caption[i])]};
         if(cur>best)best=cur;
     }
     if(best.first==0&&best.second==0){cout<<"unsatisfied";return 0;}
     bool first=true;
     for(int i=0;i<m;i++){
-        if(language[it(audio[i])]==best.first&&language[it(caption[i])]==best.second){
+        if(language1[it(audio[i])]==best.first&&language1[it(caption[i])]==best.second){
             if(!first)cout<<" ";
             first=false;
             cout<<i+1;
