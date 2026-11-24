@@ -104,16 +104,17 @@ int main(){
             empty[pos[Event[i].number]]=true;
             seg.update(pos[Event[i].number],1);
         }else{//还东西
-            if(empty[Event[i].number]){
-                empty[Event[i].number]=false;
-                seg.update(Event[i].number,0);
-                pos[Event[i].number]=Event[i].number;
-            }else{
+            // if(empty[Event[i].number]){
+            //     empty[Event[i].number]=false;
+            //     seg.update(Event[i].number,0);
+            //     pos[Event[i].number]=Event[i].number;
+            //}
+        
                 int j=seg.findfirst(1,N);
                 empty[j]=false;
                 seg.update(j,0);
                 pos[Event[i].number]=j;
-            }
+            
         }
     }
 

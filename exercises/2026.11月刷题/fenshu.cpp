@@ -3,12 +3,12 @@
 #include <cmath>
 using namespace std;
 
-// int gcd(int a,int b){
-//     if(a<b)swap(a,b);
-//     if(a%b==0)return b;
-//     int c=a%b;
-//     return bgcd(c,b);
-// }
+    // int gcd(int a,int b){
+    //     if(a<b)swap(a,b);
+    //     if(a%b==0)return b;
+    //     int c=a%b;
+    //     return bgcd(c,b);
+    // }
 
 int gcd(int a,int b){
     return b? gcd(b,a%b):a;

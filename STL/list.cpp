@@ -84,8 +84,9 @@ void erase(int index,int count,Node*& head){
     head=start.next;
 }
 
+
+Node start;
 Node* find(Node* head,int target){
-    Node start;
     start.next=head;
     Node* curhead=&start;
     while(true){

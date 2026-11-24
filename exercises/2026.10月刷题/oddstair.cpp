@@ -1,19 +1,26 @@
-#include <iostream>
-using namespace std;
+ #include <iostream>
 
-long long stair(int,bool);
+long long memo[114514]={0};
+long long memo1[1919810]={0};
+long long stairs(int);
+long long odd_stairs(int);
 
 int main(){
     int n;
-    cin>>n;
-    bool k=1;
-    long long a[114514][2]={0};
+    std::cin>>n;
+    std::cout<<odd_stairs(n);
 }
 
-long long stair(int n,bool k){
+long long stairs(int n){
     if(n==1)return 1;
-    if(n==2)return 1;
-    if(n==3)return 1;
-    if(a[n][k]!=0)return a[n][k];
-    return a[n][k]=stair(n-1,!k)+stair(n-2,!k);
+    if(n==2)return 2;
+    if(memo[n]!=0)return memo[n];
+    return memo[n]=stairs(n-1)+stairs(n-2);
+}
+
+long long odd_stairs(int n){
+    if(n==1)return 1;
+    if(n==2)return 2;
+    if(memo1[n]!=0) return memo1[n];
+    return memo1[n]=stairs(n)-odd_stairs(n-1)-odd_stairs(n-2);
 }

@@ -20,8 +20,8 @@ struct player{
 int main(){
     string a,b;
     cin>>a>>b;
-    unordered_map<int,player> host;
-    unordered_map<int,player> guest;
+    unordered_map<int,player> host;//这里创建两个数组分别管理主队和客队
+    unordered_map<int,player> guest;//我要快速找到对应编号的队员，管理他的信息，用map就刚好，因为不用排序
 
 
     int n;
@@ -51,7 +51,7 @@ int main(){
     }
     if(redcard.size()==0){cout<<"No Red Card";return 0;}
 
-    sort(redcard.begin(),redcard.end());
+    sort(redcard.begin(),redcard.end());//sort默认的运算符是<，上面的重载运算符发挥了作用
     for(int i=0;i<redcard.size();i++){
         if(redcard[i].team==0)cout<<a<<" ";
         else cout<<b<<" ";

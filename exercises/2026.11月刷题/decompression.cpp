@@ -4,39 +4,27 @@
 using namespace std;
 
 int main(){
-    vector<string> s;
-    //vector<int> v;
     string a;
-    int b;
-    //int length;
-    while(cin>>a){
-        //length=a.size();
-        s.push_back(a);
-    }
-    int n=s.size();
-    vector<int> v(n*n);
-    v[0]=n;
-    int index=1;
-    bool Switch = true;
-    for(int i=0;i<n;i++){
-        for(int j=0;j<n;j++){
-            char ch=s[i][j];
-            if(Switch){
-                if(ch!='0'){
-                    Switch=false;
-                    index++;
-                }
-                v[index]++;
-            }else{
-                if(ch!='1'){
-                    Switch=true;
-                    index++;
-                }
-                v[index]++;
-            }
+    cin>>a;
+    int N=a.size();
+    cout<<N<<" ";
+    char target='0';
+    int count=0;
+    auto process=[&](char c){
+        if(c==target){
+            count++;
+        }else{
+            target=target=='0'? '1':'0';
+            cout<<count<<" ";
+            count=1;
         }
+    };
+    for(int i=0;i<N;i++){
+        process(a[i]);
     }
-    for(int i=0;i<=index;i++){
-        cout<<v[i]<<" ";
+    char c;
+    while(cin>>c){
+        process(c);
     }
+    cout<<count;
 }

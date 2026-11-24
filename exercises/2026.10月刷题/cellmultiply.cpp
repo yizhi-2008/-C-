@@ -4,7 +4,8 @@ int totalCells(int n); //请补充完整的函数声明语句
 int main() {
     int n = 0;
     cin >> n;
-    cout << totalCells(n); //请补充完整的函数调用语句
+    int k=totalCells(n);
+    cout <<k; //请补充完整的函数调用语句
     return 0;
 }
 //以下方框中请补充完整的函数定义
@@ -19,3 +20,4 @@ int totalCells(int n){
     if(a[n]!=0)return a[n];
     return a[n]=2*totalCells(n-1)-totalCells(n-3)+totalCells(n-4);
 }
+
