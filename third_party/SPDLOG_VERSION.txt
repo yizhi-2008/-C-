@@ -1,0 +1,12 @@
+spdlog v1.17.0
+================
+
+来源:   https://github.com/gabime/spdlog  (tag v1.17.0, commit 79524dd)
+引入:   git clone --depth 1 --branch v1.17.0 https://github.com/gabime/spdlog.git third_party/spdlog
+        然后删除 third_party/spdlog/.git，作为普通源码直接纳入本仓库（不是 submodule）。
+
+用法:   header-only 模式，编译时加：
+        -I /home/yizhi/C++/third_party/spdlog/include -pthread
+        不需要 sudo，不需要 -lspdlog。
+
+升级:   rm -rf third_party/spdlog && 重新 clone 新的 tag，再删掉 .git。
