@@ -4,14 +4,17 @@
     {
       "name": "Linux-GCC",
       "includePath": [
-        "${workspaceFolder}/**"
+        "${workspaceFolder}/**",
+        "/home/yizhi/C++/third_party/spdlog/include"
       ],
       "defines": [],
       "cStandard": "c17",
-      "cppStandard": "c++17",
+      "cppStandard": "c++20",
       "intelliSenseMode": "linux-gcc-x64",
       "compilerPath": "/usr/bin/g++",
-      "compilerArgs": []
+      "compilerArgs": [
+        "-pthread"
+      ]
     }
   ]
 }

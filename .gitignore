@@ -17,9 +17,42 @@ Release/
 # basics/ 下 g++ 编译出的可执行文件（无扩展名）：只跟踪源码与配置
 /basics/*
 !/basics/*.cpp
-!/basics/.vscode/
 
 # exercises/ 下 g++ 编译出的可执行文件（无扩展名）
 /exercises/*
 !/exercises/*.cpp
 !/exercises/*/
+
+# algorithms/、STL/、notes/ 下 g++ 编译出的可执行文件（无扩展名）
+/algorithms/*
+!/algorithms/*.cpp
+/STL/*
+!/STL/*.cpp
+/notes/*
+!/notes/*.cpp
+!/notes/.gitkeep
+
+# 日志输出（spdlog 示例程序生成）
+logs/
+*.log
+
+
+# lessons/ 下 make 生成的可执行文件（无扩展名）
+/lessons/*/demo
+
+# 编译输出目录（output/ 里放编译产物和测试数据）
+output/
+
+# 手工备份文件
+*.bak
+*.bak2
+
+# bench/ 只跟踪源码与脚本，忽略生成的测试数据和可执行文件
+exercises/**/bench/*
+!exercises/**/bench/*.cpp
+!exercises/**/bench/*.py
+!exercises/**/bench/*.sh
+
+# 练习六数组 里就地编译出的可执行文件
+/exercises/练习六数组/hotel
+/exercises/练习六数组/main
