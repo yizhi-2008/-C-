@@ -56,3 +56,17 @@ exercises/**/bench/*
 # 练习六数组 里就地编译出的可执行文件
 /exercises/练习六数组/hotel
 /exercises/练习六数组/main
+
+# 仓库根下就地编译出的可执行文件（无扩展名）
+/buggy_demo
+/p1786_brute
+/p1786_f
+/p1786_noid
+/p1786_u
+/qsort_asan
+/qsort_fixed
+/rank_sort
+/rank_sort_dbg
+
+# 编辑器 / IDE 配置
+.vscode/
