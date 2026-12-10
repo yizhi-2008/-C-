@@ -1,3 +1,10 @@
+//求因数的和
+//求因数的个数
+//把质数筛出来
+
+
+
+
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -47,10 +54,11 @@ for(int i=5;i*i<=N;i+=6){//首先周期一定是6，i就是6k-1,i+2就是6k+1,�
 
 
 
-//线性筛（欧拉筛)
+//线性筛（欧拉筛)，首先要使条件满足线性的要求
 //思路就是，找出每一个素数，然后筛
 //找素数简单，只要composite=false就行，说明它没有被比它小的素数筛掉，那么它就是素数
 //难的就是筛了，因为有些数可能已经被更小的数筛掉了，那么
+
 vector<int> prime;
 for(int i=2;i*i<=N;i++){
     if(!composite[i]){
@@ -92,6 +100,7 @@ for(int i=1;i<=n;i++){
     }
 }
 //用线性筛实现
+//两个互质的数，他们的约数和的积等于积的约数和
 vector<int> prime;//储存质数
 vector<bool> np;//不是素数，就是合数
 vector<int> pw;//储存了i的最小质数因子，从指数0~max的和
@@ -106,7 +115,7 @@ for(int i=2;i<=N;i++){
             //现在更新sd和pw
             //对于pw，此时会在p[i]的基础上多了一个最小质数因子，
             pw[i*p]=pw[i]*p+1;
-            //对于sd，把i中的p提出来，两个数就是互质的数了,设另外一个数是m
+            //对于sd，把i中的p提出来，两个数就是互质的数了,设另外一个数是m，即m=
             //sd[i]=pw[i]*f(m)，sd[i*p]=pw[i*p]*f(m);
             sd[i*p]=pw[i*p]/pw[i]*sd[i];
             break;//保证每个合数被最小质数因数处理一次
@@ -130,6 +139,7 @@ for(int i=1;i<=n;i++){
 }
 
 //线性筛
+//当两个数互质的时候，因数个数和的积等于积的因数个数和
 vector<int> prime;
 vector<int> sd;//
 vector<int> pw;
