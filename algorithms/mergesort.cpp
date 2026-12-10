@@ -15,7 +15,7 @@ void insertionsort(vector<int>& v,int left,int right){
 }
 int n=100;
 vector<int> tmp(n);
-
+//全局一个总vector来避免建造靠吓跑
 
 void merge(vector<int>& v,int left,int mid,int right){
     int i=left,j=mid+1;
