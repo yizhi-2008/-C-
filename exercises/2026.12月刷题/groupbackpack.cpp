@@ -22,17 +22,15 @@ int main(){
         group[k].push_back({a[i],b[i]});
     }
 
-    vector<int> dp(m+1);//下标表示最大负重能装下的最大价值
-    for(int i=0;i<s;i++){//选择一个组
-        vector<int> ndp=dp;
-        for(int j=0;j<=m;j++){
+    vector<int> dp(m+1);
+    for(int i=0;i<s;i++){//选一个分组
+        for(int j=m;j>=0;j--){
             for(auto x:group[i]){
                 int A=x.first,B=x.second;
-                if(j>=A&&dp[j-A]+B>ndp[j])ndp[j]=dp[j-A]+B;//dp最为基准不能动
+                if(j>=A)dp[j]=max(dp[j],dp[j-A]+B);
             }
         }
-        //处理完了一组
-        dp.swap(ndp);//只交换指针，开销是常数
+        
     }
     cout<<dp[m];
 }
