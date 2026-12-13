@@ -70,3 +70,22 @@ int main(){
     auto it=max_element(length.begin(),length.end());
     cout<<*it;
 }
+
+
+vector<int> merge(const string& a,const string& b){
+    string re=a+"#"+b;
+    int n=(int)re.size();
+    vector<int> pi(n,0);
+    for(int i=1;i<n;i++){
+        int j=pi[i-1];
+        while(j>0&&re[i]!=re[i])j=pi[j-1];
+        if(re[i]==re[j])j++;
+        pi[i]=j;
+    }
+
+    vector<int> length;
+    for(int l=n-1;l>0;l=pi[l-1]){
+        length.push_back(pi[l]);
+    }
+    return length;
+}
