@@ -1,112 +1,106 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include <limits>
+#include <algorithm>
 using namespace std;
 
-// 63 个字符：A-Z, a-z, 0-9, 空格
-int id(char c) {
-    if ('A' <= c && c <= 'Z') return c - 'A';
-    if ('a' <= c && c <= 'z') return 26 + (c - 'a');
-    if ('0' <= c && c <= '9') return 52 + (c - '0');
-    return 62; // 空格
+//这道题有63个字符，可以用map来储存，但是常数开销太大了
+//可以用一个int数组来映射
+//需要用到两个函数进行相互转换
+
+
+
+int id(char c){
+    if(c>='A'&&c<='Z')return c-'A';
+    if(c>='a'&&c<='z')return c-'a'+26;
+    if(c>='0'&&c<='9')return c-'0'+52;
+    return 62;
 }
 
-char chr(int x) {
-    if (x < 26) return char('A' + x);
-    if (x < 52) return char('a' + (x - 26));
-    if (x < 62) return char('0' + (x - 52));
+char chr(int n){
+    if(n>=0&&n<=25)return char(n+'A');
+    if(n>=26&&n<=51)return char(n+'a'-26);
+    if(n>=52&&n<=61)return char(n+'0'-52);
     return ' ';
 }
 
-// 取出形如 #...# 中的内容
-string inner(const string& line) {
-    size_t l = line.find('#');
-    size_t r = line.rfind('#');
-    if (l == string::npos || r == string::npos || r <= l) return "";
-    return line.substr(l + 1, r - l - 1);
+int gcd(int a,int b){
+    //每一种元素都有映射对象，但是又是单射，单射加满射，并且数量是有限的，所以是有循环的，求出每一个字符的循环求出最小公倍数
+    //其中自己射自己的循环即为1
+    return b==0? a:gcd(b,a%b);
+}//这是一个求最大公因数的函数，至于最小公倍数，除以在相乘就是
+
+int maxgcd(int a,int b){
+    int c=gcd(a,b);
+    //cout<<c<<" "<<a/c<<" "<<b/c<<"\n";
+    return (a/c)*(b/c)*c;
 }
 
-long long gcdll(long long a, long long b) {
-    while (b) {
-        long long t = a % b;
-        a = b;
-        b = t;
-    }
-    return a;
-}
+int ch[63];//这是一个储存着每一个字符的映射对象的数组
+vector<vector<int>> circle(63);//如其名，没错这里便是存储一个字符的循环的东西
+//值得注意的是，输入中有自己射自己，但是也有没有显式表达的，自己射自己不记录，后面用empty来判断
+vector<int> num(63);//循环的大小
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    string line;
-    if (!getline(cin, line)) return 0;
-
-    string s = inner(line);
-
+int main(){
+    string a;
     int n;
-    cin >> n;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    getline(cin,a);
+    int len=(int)a.size();
+    cin>>n;
+    cin.ignore(10000,'\n');
+    //cin.get();
 
-    // nxt[i] = f(第 i 个字符)
-    int nxt[63];
-    for (int i = 0; i < 63; ++i) nxt[i] = i;
+    //cout<<chr(37)<<" "<<chr(43)<<" "<<chr(30)<<"\n";
 
-    for (int i = 0; i < n; ++i) {
-        getline(cin, line);
-        string p = inner(line);   // p = "xy"
-        nxt[id(p[0])] = id(p[1]);
+    string tmp;
+    for(int i=0;i<63;i++){
+        ch[i]=i;
+    }//提前做好自己射自己
+    for(int i=0;i<n;i++){
+        getline(cin,tmp);
+        char ch1=tmp[1];
+        char ch2=tmp[2];
+        //if(ch1==ch2)continue;
+        ch[id(ch1)]=id(ch2);
+    }
+    for(int i=0;i<63;i++){
+        circle[i].push_back(i);
     }
 
-    // 题目保证 f 是单射，所以每个字符都在一个循环里
-    vector<vector<int>> cycle(63);
-    for (int i = 0; i < 63; ++i) {
-        int cur = i;
-        do {
-            cycle[i].push_back(cur);
-            cur = nxt[cur];
-        } while (cur != i);
+    for(int i=0;i<=62;i++){
+        int cur=ch[i];
+        //cout<<cur<<"\n";
+        while(cur!=i){
+            circle[i].push_back(cur);
+            cur=ch[cur];
+        }
+        num[i]=(int)circle[i].size();//记录循环大小
+        //cout<<num[i]<<"\n";
     }
 
-    // 所有循环长度的最小公倍数
-    long long L = 1;
-    for (int i = 0; i < 63; ++i) {
-        long long len = (long long)cycle[i].size();
-        L = L / gcdll(L, len) * len;
-    }
+    //cout<<gcd(1,4);
 
+    int best=1;
+    for(int i=0;i<63;i++){
+        //cout<<best<<" "<<num[i]<<"\n";
+        best=maxgcd(best,num[i]);
+    }
+   //此时best就是循环的最大值
+    //cout<<best<<"\n";
     int m;
-    cin >> m;
-
-    while (m--) {
-        // k 可能很大，用字符串读入，再对 L 取模
-        string ks;
-        cin >> ks;
-
-        long long rem = 0;
-        for (char c : ks) {
-            rem = (rem * 10 + (c - '0')) % L;
+    cin>>m;
+    for(int i=0;i<m;i++){
+        int x;
+        cin>>x;//第x次查询，就是把所有映射都执行x次，显然题目要难，x就要大
+        x%=best;//得到真实的循环次数
+        cout<<"#";
+        for(int i=1;i<len-1;i++){
+            char tmp1;
+            int cir=x%num[id(a[i])];
+            int k=circle[id(a[i])][cir];
+            // cout<<k<<" ";
+             cout<<chr(k);
         }
-
-        // 当前查询下，每个字符最终变成谁
-        int mp[63];
-        for (int i = 0; i < 63; ++i) {
-            int len = (int)cycle[i].size();
-            mp[i] = cycle[i][(int)(rem % len)];
-        }
-
-        // 输出 #变换后的字符串#
-        string out;
-        out.reserve(s.size() + 2);
-        out.push_back('#');
-        for (char c : s) {
-            out.push_back(chr(mp[id(c)]));
-        }
-        out.push_back('#');
-
-        cout << out << '\n';
+        cout<<"#"<<"\n";
     }
-
-    return 0;
 }
