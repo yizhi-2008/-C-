@@ -1,49 +1,50 @@
 #include <iostream>
 #include <vector>
+#include <queue>
 #include <string>
 using namespace std;
 
-
-vector<pair<string,string>> mp;
-
-int best=100000000;
-
 string A,B;
+vector<pair<string,string>>mp;
+queue<pair<string,int>> q;
 
-bool ok=false;
-
-void dfs(int cnt,string a){
-    if(cnt>=best)return;
-    if(a==B){
-        ok=true;
-        best=min(cnt,best);
-        return;
-    }
-    if(cnt==10){
-        return;
-    }
-    
-    for(auto ref:mp){
-        string tmp=a;
-        string key=ref.first,value=ref.second;
-        size_t pos=a.find(key);
-        if(pos!=string::npos){
-            tmp.replace(pos,key.size(),value);
-        }
-        dfs(cnt+1,tmp);
-    }
-}
 
 int main(){
     cin>>A>>B;
 
-    string b1,b2;
-    while(cin>>b1>>b2){
-        mp.push_back({b1,b2});
+    string a,b;
+    while(cin>>a>>b){
+        mp.push_back({a,b});
+    }
+    if(A==B){
+        cout<<0;
+        return 0;
     }
 
-    dfs(0,A);
-    if(!ok)cout<<"NO ANSWER!";
-    else cout<<best;
-    return 0;
+    q.push({A,0});
+    while(!q.empty()){
+        auto pos=q.front();
+        q.pop();
+        string tar=pos.first;
+        int cnt=pos.second;
+        if(cnt==10)continue;
+        for(auto ref:mp){
+            string key=ref.first,value=ref.second;
+            size_t pos1=tar.find(key);
+            while(pos1!=string::npos){
+                string t=tar;
+                t.replace(pos1,key.size(),value);
+                if(t==B){
+                    cout<<cnt+1;
+                    return 0;
+                }else{
+                    q.push({t,cnt+1});
+                    pos1=tar.find(key,pos1+1);
+                }
+            }
+        }
+    }
+    cout<<"NO ANSWER!";
 }
+
+
