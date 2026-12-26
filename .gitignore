@@ -70,3 +70,9 @@ exercises/**/bench/*
 
 # 编辑器 / IDE 配置
 .vscode/
+
+# 大模型生成/临时文件（定期清理）
+dsh/
+
+# 保留题目样例输出（扩展名虽为 .out，但不是编译产物）
+!exercises/**/sample*.out
